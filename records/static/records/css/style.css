@@ -1,0 +1,70 @@
+
+body {
+    background-color: #111111;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.navbar, footer {
+    background-color: #000000;
+}
+
+.navbar-brand {
+    color: #DC2626 !important;
+    font-weight: bold;
+}
+
+.nav-link {
+    color: white !important;
+}
+
+.nav-link:hover {
+    color: #DC2626 !important;
+}
+
+h1, h2, h3, h4 {
+    color: #DC2626;
+}
+
+.card {
+    background-color: #202020;
+    color: white;
+    border: 1px solid #444444;
+}
+
+.form-control, .form-select {
+    background-color: #303030;
+    color: white;
+    border: 1px solid #555555;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #303030;
+    color: white;
+    border-color: #DC2626;
+    box-shadow: 0 0 5px #DC2626;
+}
+
+.form-control::placeholder {
+    color: #aaaaaa;
+}
+
+.form-select option {
+    background-color: #303030;
+    color: white;
+}
+
+.btn-primary, .btn-red {
+    background-color: #DC2626;
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover, .btn-red:hover {
+    background-color: #991B1B;
+    color: white;
+}
+
+footer {
+    color: white;
+}
