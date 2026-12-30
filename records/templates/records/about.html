@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>About - Student Records Manager</title>
+    <title>About Project - Student Records Manager</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'records/css/style.css' %}">
@@ -34,125 +34,559 @@
             color: #DC2626 !important;
         }
 
+        h1, h2, h3, h4 {
+            color: #DC2626;
+        }
+
         .about-card {
             background-color: #202020;
             color: white;
             border: 1px solid #444444;
             border-radius: 10px;
+            height: 100%;
+            transition: 0.3s;
         }
 
-        .about-card h3,
-        h1,
-        h2 {
-            color: #DC2626;
+        .about-card:hover {
+            border-color: #DC2626;
+            transform: translateY(-4px);
+        }
+
+        .hero-section {
+            background-color: #202020;
+            border: 1px solid #444;
+            border-left: 5px solid #DC2626;
+            border-radius: 10px;
+            padding: 35px;
+        }
+
+        .section-title {
+            border-bottom: 2px solid #DC2626;
+            display: inline-block;
+            padding-bottom: 8px;
+            margin-bottom: 25px;
         }
 
         .about-card li {
             margin-bottom: 10px;
+        }
+
+        .tech-badge {
+            display: inline-block;
+            background-color: #DC2626;
+            color: white;
+            padding: 8px 15px;
+            margin: 5px;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+
+        .department-item {
+            background-color: #202020;
+            border: 1px solid #444;
+            border-radius: 7px;
+            padding: 15px;
+            height: 100%;
+        }
+
+        .department-item:hover {
+            border-color: #DC2626;
+        }
+
+        .number {
+            color: #DC2626;
+            font-weight: bold;
+        }
+
+        .flow-step {
+            background-color: #202020;
+            border: 1px solid #444;
+            padding: 18px;
+            border-radius: 8px;
+            text-align: center;
+            height: 100%;
+        }
+
+        .flow-arrow {
+            color: #DC2626;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 576px) {
+            .hero-section {
+                padding: 22px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-dark">
-            <div class="container">
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
 
-                <a class="navbar-brand" href="{% url 'home' %}">
-                    STUDENT RECORDS
-                </a>
+            <a class="navbar-brand" href="{% url 'home' %}">
+                STUDENT RECORDS
+            </a>
 
-                <button class="navbar-toggler" type="button"
-                    data-bs-toggle="collapse" data-bs-target="#navbarMenu">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-                <div class="collapse navbar-collapse" id="navbarMenu">
-                    <ul class="navbar-nav ms-auto">
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto">
 
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'home' %}">Home</a>
-                        </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">Home</a>
+                    </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link active" href="{% url 'about' %}">About</a>
-                        </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'about' %}">About</a>
+                    </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'courses' %}">Course</a>
-                        </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'courses' %}">Course</a>
+                    </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'add_student' %}">Add Student</a>
-                        </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'add_student' %}">Add Student</a>
+                    </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'view_students' %}">Students</a>
-                        </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'view_students' %}">Students</a>
+                    </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'contact' %}">Contact</a>
-                        </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+                    </li>
 
-                    </ul>
-                </div>
+                </ul>
             </div>
-        </nav>
-    </header>
+        </div>
+    </nav>
+</header>
 
-    <main>
-        <section class="container my-5">
+<main>
 
-            <div class="text-center">
-                <h1>About Us</h1>
+    <section class="container my-5">
 
-                <p class="lead mt-3">
-                    Welcome to Student Records Manager.
+        <!-- Project Introduction -->
+        <div class="text-center mb-5">
+            <h1>About Our Project</h1>
+            <p class="lead mt-3">
+                Student Records Manager
+            </p>
+            <p class="text-secondary">
+                A Django-Based Web Application for Efficient Student Record Management
+            </p>
+        </div>
+
+        <!-- Project Overview -->
+        <div class="hero-section mb-5">
+            <h2>1. Project Overview</h2>
+
+            <p>
+                Student Records Manager is a web-based application
+                developed to simplify and organize student information
+                management.
+            </p>
+
+            <p>
+                The application provides a centralized platform where
+                student details can be added, viewed, updated, searched
+                and deleted easily.
+            </p>
+
+            <p class="mb-0">
+                It is developed using Python and Django with a responsive
+                Bootstrap-based user interface. The application follows
+                the Django URL, View and Template architecture.
+            </p>
+        </div>
+
+        <!-- Problem Statement -->
+        <section class="mb-5">
+            <h2 class="section-title">2. Problem Statement</h2>
+
+            <div class="about-card p-4">
+                <p>
+                    Managing student information manually can be
+                    time-consuming and difficult. Searching for student
+                    details, updating records and maintaining information
+                    may become complicated when the number of students
+                    increases.
+                </p>
+
+                <p class="mb-0">
+                    This project provides a simple digital solution
+                    to organize student records and make information
+                    management easier and faster.
                 </p>
             </div>
+        </section>
 
-            <div class="row mt-4 align-items-center">
+        <!-- Objectives -->
+        <section class="mb-5">
+            <h2 class="section-title">3. Project Objectives</h2>
+
+            <div class="row g-4">
 
                 <div class="col-12 col-md-6">
-                    <h2>Our Purpose</h2>
-
-                    <p>
-                        Student Records Manager is a website designed
-                        to manage student information easily.
-                    </p>
-
-                    <p>
-                        It helps administrators add, view, edit and
-                        delete student records.
-                    </p>
+                    <div class="about-card p-4">
+                        <h4>Easy Management</h4>
+                        <p>
+                            Provide a simple platform to manage
+                            student information in one place.
+                        </p>
+                    </div>
                 </div>
 
                 <div class="col-12 col-md-6">
                     <div class="about-card p-4">
-                        <h3>Our Features</h3>
+                        <h4>Quick Search</h4>
+                        <p>
+                            Make it easier to find student records
+                            using student names and email addresses.
+                        </p>
+                    </div>
+                </div>
 
-                        <ul>
-                            <li>Add Student Details</li>
-                            <li>View Student Records</li>
-                            <li>Edit Student Information</li>
-                            <li>Delete Student Records</li>
-                            <li>Manage Courses</li>
-                        </ul>
+                <div class="col-12 col-md-6">
+                    <div class="about-card p-4">
+                        <h4>Organized Records</h4>
+                        <p>
+                            Maintain student information with
+                            department-based organization.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="about-card p-4">
+                        <h4>User-Friendly Interface</h4>
+                        <p>
+                            Provide a responsive and easy-to-use
+                            website for managing student records.
+                        </p>
                     </div>
                 </div>
 
             </div>
         </section>
-    </main>
 
-    <footer class="text-white text-center p-3">
-        <p class="mb-0">
-            © 2026 Student Records Manager. All Rights Reserved.
-        </p>
-    </footer>
+        <!-- Features -->
+        <section class="mb-5">
+            <h2 class="section-title">4. Key Features</h2>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+            <div class="row g-4">
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="about-card p-4">
+                        <h4>Add Student</h4>
+                        <p>
+                            Add new student details such as name,
+                            email, age, gender and department.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="about-card p-4">
+                        <h4>View Students</h4>
+                        <p>
+                            Display all registered student records
+                            in an organized table.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="about-card p-4">
+                        <h4>Edit Student</h4>
+                        <p>
+                            Update existing student information
+                            whenever changes are required.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="about-card p-4">
+                        <h4>Delete Student</h4>
+                        <p>
+                            Remove student records that are
+                            no longer required.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="about-card p-4">
+                        <h4>Search Students</h4>
+                        <p>
+                            Search student records using their
+                            name or email address.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="about-card p-4">
+                        <h4>Department Filter</h4>
+                        <p>
+                            Filter student records based on
+                            their selected department.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="about-card p-4">
+                        <h4>Student Count</h4>
+                        <p>
+                            Display the total number of
+                            registered students.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="about-card p-4">
+                        <h4>Department Information</h4>
+                        <p>
+                            Explore department descriptions,
+                            key subjects and career opportunities.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Technologies -->
+        <section class="mb-5">
+            <h2 class="section-title">5. Technologies Used</h2>
+
+            <div class="about-card p-4">
+
+                <p>
+                    The following technologies are used to develop
+                    the Student Records Manager application.
+                </p>
+
+                <div class="text-center">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">Django</span>
+                    <span class="tech-badge">HTML5</span>
+                    <span class="tech-badge">CSS3</span>
+                    <span class="tech-badge">Bootstrap 5</span>
+                    <span class="tech-badge">SQLite</span>
+                    <span class="tech-badge">JavaScript</span>
+                </div>
+
+                <ul class="mt-4">
+                    <li><strong>Python:</strong> Main programming language.</li>
+                    <li><strong>Django:</strong> Backend web framework.</li>
+                    <li><strong>HTML5:</strong> Creates the webpage structure.</li>
+                    <li><strong>CSS3:</strong> Provides styling and design.</li>
+                    <li><strong>Bootstrap 5:</strong> Creates responsive layouts and components.</li>
+                    <li><strong>SQLite:</strong> Stores student information.</li>
+                    <li><strong>JavaScript:</strong> Supports interactive webpage elements.</li>
+                </ul>
+
+            </div>
+        </section>
+
+        <!-- Departments -->
+        <section class="mb-5">
+            <h2 class="section-title">6. Available Departments</h2>
+
+            <p class="mb-4">
+                The application provides student registration
+                across the following departments.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-12 col-md-6">
+                    <div class="department-item">
+                        <span class="number">01.</span>
+                        Computer Science and Engineering (CSE)
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="department-item">
+                        <span class="number">02.</span>
+                        Information Technology (IT)
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="department-item">
+                        <span class="number">03.</span>
+                        Electronics and Communication Engineering (ECE)
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="department-item">
+                        <span class="number">04.</span>
+                        Electrical and Electronics Engineering (EEE)
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="department-item">
+                        <span class="number">05.</span>
+                        Mechanical Engineering
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="department-item">
+                        <span class="number">06.</span>
+                        Civil Engineering
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="department-item">
+                        <span class="number">07.</span>
+                        Artificial Intelligence and Data Science (AI &amp; DS)
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="department-item">
+                        <span class="number">08.</span>
+                        Artificial Intelligence and Machine Learning (AI &amp; ML)
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="department-item">
+                        <span class="number">09.</span>
+                        Cyber Security
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="department-item">
+                        <span class="number">10.</span>
+                        Computer Science and Business Systems (CSBS)
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Working Flow -->
+        <section class="mb-5">
+            <h2 class="section-title">7. How the Project Works</h2>
+
+            <div class="row g-3 align-items-center">
+
+                <div class="col-12 col-md-4">
+                    <div class="flow-step">
+                        <h4>1. URL</h4>
+                        <p class="mb-0">
+                            Django receives the requested page URL.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="flow-step">
+                        <h4>2. View</h4>
+                        <p class="mb-0">
+                            The view handles the request and required data.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="flow-step">
+                        <h4>3. Template</h4>
+                        <p class="mb-0">
+                            Django displays the requested HTML page.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="text-center mt-3 text-secondary">
+                URL → View → Template → Response
+            </p>
+        </section>
+
+        <!-- Benefits -->
+        <section class="mb-5">
+            <h2 class="section-title">8. Project Benefits</h2>
+
+            <div class="about-card p-4">
+                <ul>
+                    <li>Reduces manual student record management work.</li>
+                    <li>Makes student information easier to access.</li>
+                    <li>Provides quick search and department filtering.</li>
+                    <li>Allows easy updating and deleting of records.</li>
+                    <li>Provides an organized and responsive interface.</li>
+                    <li>Helps maintain student information in one place.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Future Enhancements -->
+        <section class="mb-5">
+            <h2 class="section-title">9. Future Enhancements</h2>
+
+            <div class="about-card p-4">
+                <p>
+                    The project can be improved further by adding
+                    the following features in future versions.
+                </p>
+
+                <ul>
+                    <li>Admin login and authentication system.</li>
+                    <li>Individual student profile pages.</li>
+                    <li>Student report generation and PDF downloads.</li>
+                    <li>Student attendance management.</li>
+                    <li>Advanced dashboard and analytics.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="mb-5">
+            <div class="hero-section text-center">
+                <h2>10. Conclusion</h2>
+
+                <p class="mb-0">
+                    Student Records Manager provides a simple and
+                    organized solution for managing student information.
+                    By combining Python, Django and Bootstrap, this
+                    project demonstrates how web technologies can be
+                    used to develop a functional and responsive
+                    student management application.
+                </p>
+            </div>
+        </section>
+
+    </section>
+
+</main>
+
+<footer class="text-white text-center p-3">
+    <p class="mb-0">
+        © 2026 Student Records Manager. All Rights Reserved.
+    </p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

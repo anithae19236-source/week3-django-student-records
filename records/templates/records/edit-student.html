@@ -174,11 +174,35 @@
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Course</label>
+                            <label class="form-label">Department</label>
                             <select class="form-select" name="course" required>
-                                <option value="Computer Science" {% if student.course == "Computer Science" %}selected{% endif %}>Computer Science</option>
-                                <option value="Information Technology" {% if student.course == "Information Technology" %}selected{% endif %}>Information Technology</option>
-                                <option value="Artificial Intelligence" {% if student.course == "Artificial Intelligence" %}selected{% endif %}>Artificial Intelligence</option>
+
+                                <option value="">Select Department</option>
+
+                                <option value="Computer Science and Engineering (CSE)" {% if student.course == "Computer Science and Engineering (CSE)" %}selected{% endif %}>Computer Science and Engineering (CSE)</option>
+
+                                <option value="Information Technology (IT)" {% if student.course == "Information Technology (IT)" %}selected{% endif %}>Information Technology (IT)</option>
+
+                                <option value="Electronics and Communication Engineering (ECE)" {% if student.course == "Electronics and Communication Engineering (ECE)" %}selected{% endif %}>Electronics and Communication Engineering (ECE)</option>
+
+                                <option value="Electrical and Electronics Engineering (EEE)" {% if student.course == "Electrical and Electronics Engineering (EEE)" %}selected{% endif %}>Electrical and Electronics Engineering (EEE)</option>
+
+                                <option value="Mechanical Engineering" {% if student.course == "Mechanical Engineering" %}selected{% endif %}>Mechanical Engineering</option>
+
+                                <option value="Civil Engineering" {% if student.course == "Civil Engineering" %}selected{% endif %}>Civil Engineering</option>
+
+                                <option value="Artificial Intelligence and Data Science (AI & DS)" {% if student.course == "Artificial Intelligence and Data Science (AI & DS)" %}selected{% endif %}>Artificial Intelligence and Data Science (AI & DS)</option>
+
+                                <option value="Artificial Intelligence and Machine Learning (AI & ML)" {% if student.course == "Artificial Intelligence and Machine Learning (AI & ML)" %}selected{% endif %}>Artificial Intelligence and Machine Learning (AI & ML)</option>
+
+                                <option value="Cyber Security" {% if student.course == "Cyber Security" %}selected{% endif %}>Cyber Security</option>
+
+                                <option value="Computer Science and Business Systems (CSBS)" {% if student.course == "Computer Science and Business Systems (CSBS)" %}selected{% endif %}>Computer Science and Business Systems (CSBS)</option>
+
+                                {% if student.course and student.course not in "Computer Science and Engineering (CSE),Information Technology (IT),Electronics and Communication Engineering (ECE),Electrical and Electronics Engineering (EEE),Mechanical Engineering,Civil Engineering,Artificial Intelligence and Data Science (AI & DS),Artificial Intelligence and Machine Learning (AI & ML),Cyber Security,Computer Science and Business Systems (CSBS)" %}
+                                <option value="{{ student.course }}" selected>{{ student.course }}</option>
+                                {% endif %}
+
                             </select>
                         </div>
 

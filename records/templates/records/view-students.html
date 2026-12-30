@@ -67,6 +67,36 @@
             background-color: #991B1B;
             color: white;
         }
+
+        .form-control, .form-select {
+            background-color: #202020;
+            color: white;
+            border: 1px solid #555;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: #202020;
+            color: white;
+            border-color: #DC2626;
+            box-shadow: none;
+        }
+
+        .form-control::placeholder {
+            color: #aaa;
+        }
+
+        .form-select option {
+            background-color: #202020;
+            color: white;
+        }
+
+        .student-count {
+            background-color: #202020;
+            border-left: 4px solid #DC2626;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
     </style>
 </head>
 
@@ -125,11 +155,67 @@
 
             <h1>Student Records</h1>
 
-            <a href="{% url 'add_student' %}" class="btn btn-red">
-                + Add Student
-            </a>
+            <div class="d-flex gap-2 flex-wrap">
+
+                <a href="{% url 'download_students_json' %}" class="btn btn-red">
+                    Download JSON
+                </a>
+
+                <a href="{% url 'add_student' %}" class="btn btn-red">
+                    + Add Student
+                </a>
+
+            </div>
 
         </div>
+
+        <!-- Total Students Count -->
+        <div class="student-count">
+            <h5 class="mb-0">
+                Total Students:
+                <span style="color:#DC2626;">
+                    {{ total_students }}
+                </span>
+            </h5>
+        </div>
+
+        <!-- Search and Course Filter -->
+        <form method="GET" action="{% url 'view_students' %}" class="row g-3 mb-4">
+
+            <div class="col-md-5">
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search by name or email..."
+                    value="{{ search_query }}">
+            </div>
+
+            <div class="col-md-4">
+                <select name="course" class="form-select">
+                    <option value="">All Courses</option>
+
+                    {% for course in courses %}
+                    <option value="{{ course }}"
+                        {% if course_filter == course %}selected{% endif %}>
+                        {{ course }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-red">
+                    Search / Filter
+                </button>
+
+                <a href="{% url 'view_students' %}" class="btn btn-secondary">
+                    Reset
+                </a>
+            </div>
+
+        </form>
 
         <div class="table-responsive">
 
